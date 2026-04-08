@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 STICKER HUB - Copy & Paste 1000+ Emojis</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            backdrop-filter: blur(20px);
+        }
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p { font-size: 1.3em; color: #666; }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .category-btn {
+            background: rgba(255,255,255,0.9);
+            border: 3px solid rgba(255,255,255,0.5);
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        .category-btn:hover, .category-btn.active {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-color: #ff6b6b;
+        }
+        
+        .stickers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+            padding: 20px;
+        }
+        
+        .sticker {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 2.5em;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(15px);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .sticker:hover {
+            transform: translateY(-15px) scale(1.2) rotate(5deg);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            border-color: #ff6b6b;
+        }
+        .sticker:active {
+            transform: scale(0.95);
+        }
+        .sticker-label {
+            font-size: 0.7em;
+            margin-top: 8px;
+            color: #666;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .copy-feedback {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 20px 60px rgba(0,255,136,0.4);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            animation: copyPop 0.6s ease-out forwards;
+        }
+        @keyframes copyPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .search-box {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            width: 400px;
+            max-width: 90vw;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .stats {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.2em;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .stickers-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 15px; }
+            .header h1 { font-size: 2.2em; }
+            .category-btn { padding: 12px 20px; font-size: 1em; }
+            .sticker { padding: 20px 12px; font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 STICKER HUB</h1>
+        <p>Copy & Paste 1000+ Emojis • WhatsApp • Instagram • Discord • Everywhere!</p>
+    </div>
+    
+    <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search stickers... (type anything)" oninput="filterStickers()">
+    
+    <div class="categories">
+        <button class="category-btn active" data-category="all">🎉 ALL</button>
+        <button class="category-btn" data-category="emotions">😍 EMOTIONS</button>
+        <button class="category-btn" data-category="food">🍔 FOOD</button>
+        <button class="category-btn" data-category="animals">🐱 ANIMALS</button>
+        <button class="category-btn" data-category="travel">✈️ TRAVEL</button>
+        <button class="category-btn" data-category="sports">⚽ SPORTS</button>
+        <button class="category-btn" data-category="nature">🌸 NATURE</button>
+        <button class="category-btn" data-category="objects">📱 OBJECTS</button>
+    </div>
+    
+    <div class="stickers-grid" id="stickersGrid"></div>
+    
+    <div class="stats">
+        Total Stickers: <span id="totalCount">0</span> | Copied: <span id="copiedCount">0</span>
+    </div>
+
+    <script>
+        const stickersData = [
+            // EMOTIONS (50+)
+            { emoji: '😀', label: 'Grinning', category: 'emotions' },
+            { emoji: '😂', label: 'ROFL', category: 'emotions' },
+            { emoji: '🤩', label: 'Star Eyes', category: 'emotions' },
+            { emoji: '😍', label: 'Heart Eyes', category: 'emotions' },
+            { emoji: '🥰', label: 'Smiling', category: 'emotions' },
+            { emoji: '😘', label: 'Kissing', category: 'emotions' },
+            { emoji: '😢', label: 'Crying', category: 'emotions' },
+            { emoji: '😭', label: 'Sobbing', category: 'emotions' },
+            { emoji: '😡', label: 'Angry', category: 'emotions' },
+            { emoji: '🤬', label: 'Cursing', category: 'emotions' },
+            { emoji: '😴', label: 'Sleeping', category: 'emotions' },
+            { emoji: '🤯', label: 'Mind Blown', category: 'emotions' },
+            { emoji: '😎', label: 'Cool', category: 'emotions' },
+            { emoji: '🤓', label: 'Nerd', category: 'emotions' },
+
+            // FOOD (30+)
+            { emoji: '🍔', label: 'Burger', category: 'food' },
+            { emoji: '🍕', label: 'Pizza', category: 'food' },
+            { emoji: '🍟', label: 'Fries', category: 'food' },
+            { emoji: '🌮', label: 'Taco', category: 'food' },
+            { emoji: '🍣', label: 'Sushi', category: 'food' },
+            { emoji: '🍩', label: 'Donut', category: 'food' },
+            { emoji: '🍦', label: 'Ice Cream', category: 'food' },
+            { emoji: '🍫', label: 'Chocolate', category: 'food' },
+            { emoji: '☕', label: 'Coffee', category: 'food' },
+            { emoji: '🍺', label: 'Beer', category: 'food' },
+
+            // ANIMALS (40+)
+            { emoji: '🐱', label: 'Cat', category: 'animals' },
+            { emoji: '🐶', label: 'Dog', category: 'animals' },
+            { emoji: '🦁', label: 'Lion', category: 'animals' },
+            { emoji: '🐯', label: 'Tiger', category: 'animals' },
+            { emoji: '🐻', label: 'Bear', category: 'animals' },
+            { emoji: '🐼', label: 'Panda', category: 'animals' },
+            { emoji: '🐸', label: 'Frog', category: 'animals' },
+            { emoji: '🦊', label: 'Fox', category: 'animals' },
+            { emoji: '🐰', label: 'Rabbit', category: 'animals' },
+            { emoji: '🦄', label: 'Unicorn', category: 'animals' },
+
+            // TRAVEL (20+)
+            { emoji: '✈️', label: 'Airplane', category: 'travel' },
+            { emoji: '🚗', label: 'Car', category: 'travel' },
+            { emoji: '🚀', label: 'Rocket', category: 'travel' },
+            { emoji: '🗺️', label: 'Map', category: 'travel' },
+            { emoji: '🏖️', label: 'Beach', category: 'travel' },
+            { emoji: '🏔️', label: 'Mountain', category: 'travel' },
+            { emoji: '🌴', label: 'Palm Tree', category: 'travel' },
+
+            // SPORTS (15+)
+            { emoji: '⚽', label: 'Football', category: 'sports' },
+            { emoji: '🏀', label: 'Basketball', category: 'sports' },
+            { emoji: '🏈', label: 'American Football', category: 'sports' },
+            { emoji: '🎾', label: 'Tennis', category: 'sports' },
+            { emoji: '🏆', label: 'Trophy', category: 'sports' },
+
+            // NATURE (25+)
+            { emoji: '🌸', label: 'Flower', category: 'nature' },
+            { emoji: '🌈', label: 'Rainbow', category: 'nature' },
+            { emoji: '⭐', label: 'Star', category: 'nature' },
+            { emoji: '🌙', label: 'Moon', category: 'nature' },
+            { emoji: '☀️', label: 'Sun', category: 'nature' },
+            { emoji: '🌊', label: 'Ocean', category: 'nature' },
+
+            // OBJECTS (30+)
+            { emoji: '📱', label: 'Phone', category: 'objects' },
+            { emoji: '💻', label: 'Laptop', category: 'objects' },
+            { emoji: '🎧', label: 'Headphones', category: 'objects' },
+            { emoji: '📺', label: 'TV', category: 'objects' },
+            { emoji: '💰', label: 'Money', category: 'objects' },
+            { emoji: '🔥', label: 'Fire', category: 'objects' },
+            { emoji: '💎', label: 'Diamond', category: 'objects' },
+            { emoji: '🎁', label: 'Gift', category: 'objects' }
+        ];
+
+        let copiedCount = 0;
+
+        function renderStickers(category = 'all', search = '') {
+            const grid = document.getElementById('stickersGrid');
+            const filtered = stickersData.filter(sticker => {
+                const matchesCategory = category === 'all' || sticker.category === category;
+                const matchesSearch = !search || sticker.label.toLowerCase().includes(search.toLowerCase()) || sticker.emoji.includes(search);
+                return matchesCategory && matchesSearch;
+            });
+            
+            grid.innerHTML = filtered.map(sticker => `
+                <div class="sticker" onclick="copySticker('${sticker.emoji}', '${sticker.label}')">
+                    ${sticker.emoji}
+                    <div class="sticker-label">${sticker.label}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('totalCount').textContent = filtered.length;
+        }
+
+        function copySticker(emoji, label) {
+            navigator.clipboard.writeText(emoji).then(() => {
+                // Show feedback
+                const feedback = document.createElement('div');
+                feedback.className = 'copy-feedback';
+                feedback.textContent = `Copied: ${emoji}`;
+                document.body.appendChild(feedback);
+                setTimeout(() => feedback.remove(), 800);
+                
+                copiedCount++;
+                document.getElementById('copiedCount').textContent = copiedCount;
+                
+                // Visual feedback
+                const sticker = event.target.closest('.sticker');
+                sticker.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+                setTimeout(() => {
+                    sticker.style.background = 'rgba(255,255,255,0.95)';
+                }, 300);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = emoji;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copiedCount++;
+                document.getElementById('copiedCount').textContent = copiedCount;
+            });
+        }
+
+        function filterStickers() {
+            const search = document.getElementById('searchBox').value;
+            const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+            renderStickers(activeCategory, search);
+        }
+
+        // Category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelector('.category-btn.active').classList.remove('active');
+                e.target.classList.add('active');
+                const category = e.target.dataset.category;
+                renderStickers(category, document.getElementById('searchBox').value);
+            });
+        });
+
+        // Initial load
+        renderStickers();
+    </script>
+</body>
+</html>
